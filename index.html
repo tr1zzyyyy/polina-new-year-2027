@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10172e">
+  <meta name="description" content="Маленькое новогоднее приключение для Полины от Артема.">
+  <title>Для Полины — новогоднее чудо 2027</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="snow-layer" aria-hidden="true"></div>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="На главную"><span class="brand-star">✦</span> A <span class="brand-dot">·</span> P</a>
+    <div class="top-actions">
+      <span class="progress-label" id="progressLabel">Путешествие начинается</span>
+      <button class="icon-button" id="musicToggle" aria-label="Включить музыку" title="Музыка">♫</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <section class="screen active" id="welcome">
+      <div class="hero-wrap">
+        <p class="eyebrow"><span></span> ЗИМА. МАГИЯ. НАША ИСТОРИЯ <span></span></p>
+        <div class="hero-snowglobe">
+          <div class="globe-glow"></div><div class="mini-tree">✦<br>♠<br>♠</div>
+          <div class="globe-base"></div>
+          <span class="float-heart">♡</span><span class="float-star">✧</span>
+        </div>
+        <h1>Для самой<br><em>особенной</em> девушки…</h1>
+        <p class="hero-sub">У меня есть для тебя маленькое новогоднее чудо.</p>
+        <button class="primary-button" data-go="intro">Открыть моё новогоднее чудо <span>✧</span></button>
+        <p class="tiny-note">создано с теплом · декабрь 2026</p>
+      </div>
+    </section>
+
+    <section class="screen" id="intro">
+      <div class="glass-card intro-card">
+        <p class="eyebrow">ПИСЬМО № 001</p>
+        <div class="ornament">✧</div>
+        <h2>Привет, Полина!</h2>
+        <p>Кажется, в этом году у меня есть один особенный подарок для тебя.</p>
+        <p>Но просто так я его не отдам. Тебе предстоит пройти несколько маленьких испытаний, найти секреты и открыть кое-что очень важное.</p>
+        <p>Готова отправиться в наше маленькое приключение?</p>
+        <p class="signature">С любовью, Артем <span>♡</span></p>
+        <button class="primary-button" data-go="quiz">Начать приключение <span>→</span></button>
+      </div>
+    </section>
+
+    <section class="screen" id="quiz">
+      <div class="section-heading"><p class="eyebrow">ИСПЫТАНИЕ 01</p><h2>Насколько ты<br><em>меня знаешь?</em></h2><p>Проверим, насколько хорошо ты изучила этого загадочного Артема.</p></div>
+      <div class="glass-card quiz-card">
+        <div class="quiz-meta"><span id="quizCount">ВОПРОС 1 / 5</span><span>♡</span></div>
+        <div class="quiz-progress"><i id="quizBar"></i></div>
+        <h3 id="quizQuestion"></h3>
+        <div id="quizOptions" class="answer-list"></div>
+        <p id="quizReaction" class="reaction" aria-live="polite"></p>
+        <button class="primary-button hidden" id="quizNext">Дальше <span>→</span></button>
+      </div>
+    </section>
+
+    <section class="screen" id="heart-game">
+      <div class="section-heading"><p class="eyebrow">ИСПЫТАНИЕ 02</p><h2>Найди моё<br><em>сердце</em></h2><p>Шесть подарков. В одном — кое-что очень личное.</p></div>
+      <div class="gift-grid" id="giftGrid"></div>
+      <p class="game-hint" id="giftHint">Выбери коробочку — вдруг удача сегодня на твоей стороне?</p>
+      <button class="primary-button hidden" id="giftNext" data-go="wishes">Продолжить <span>→</span></button>
+    </section>
+
+    <section class="screen" id="wishes">
+      <div class="section-heading"><p class="eyebrow">ИСПЫТАНИЕ 03</p><h2>Наши желания<br><em>на 2027 год</em></h2><p>Нажми на карточки, чтобы узнать, что я загадал.</p></div>
+      <div class="wish-grid" id="wishGrid"></div>
+      <div class="glass-card wish-input-card">
+        <label for="ownWish">А теперь загадай наше общее желание</label>
+        <div class="input-row"><input id="ownWish" maxlength="120" placeholder="Я хочу, чтобы в новом году…"><button id="wishSend" class="round-button" aria-label="Сохранить желание">↗</button></div>
+        <p id="wishSaved" class="subtle"></p>
+      </div>
+      <button class="primary-button" id="starWish">Загадать наше общее желание ✧</button>
+      <button class="text-button" data-go="gallery">Перейти дальше →</button>
+    </section>
+
+    <section class="screen" id="gallery">
+      <div class="section-heading"><p class="eyebrow">НАШ АЛЬБОМ</p><h2>Моменты, которые<br><em>хочется оставить</em></h2><p>Здесь скоро будут наши фотографии. Пока — места для них.</p></div>
+      <div class="photo-wall" id="photoWall"></div>
+      <p class="subtle center">Замени заглушки своими снимками в папке <code>photos</code> и настрой подписи в <code>app.js</code>.</p>
+      <button class="primary-button" data-go="room">Войти в секретную комнату <span>→</span></button>
+    </section>
+
+    <section class="screen" id="room">
+      <div class="section-heading"><p class="eyebrow">СЕКРЕТНОЕ МЕСТО</p><h2>Наша маленькая<br><em>новогодняя комната</em></h2></div>
+      <div class="living-room">
+        <div class="window-scene"><span>❄</span><span>✧</span><span>❄</span><span>✦</span></div>
+        <div class="fireplace"><div class="mantel"></div><div class="flames">♨</div></div>
+        <div class="room-tree">✦<br>✧<br>♠<br>♠<br>♠</div>
+        <div class="room-caption">Тепло там, где мы вместе.</div>
+      </div>
+      <div class="room-gifts" id="roomGifts"></div>
+      <button class="primary-button hidden" id="roomNext" data-go="future-letter">Открыть письмо из будущего <span>→</span></button>
+    </section>
+
+    <section class="screen" id="future-letter">
+      <div class="section-heading"><p class="eyebrow">ПОСЛАНИЕ ВО ВРЕМЕНИ</p><h2>Конверт<br><em>из будущего</em></h2></div>
+      <button class="envelope" id="envelope" aria-label="Открыть конверт">
+        <span class="envelope-stamp">2027</span><span class="envelope-front">Полине<br><small>Открыть в конце 2027 года</small></span><span class="envelope-flap"></span>
+      </button>
+      <article class="paper-letter hidden" id="futurePaper">
+        <h3>Привет, Полина!</h3>
+        <p>Если ты читаешь это, значит, ещё один год нашей истории подошёл к концу.</p>
+        <p>Надеюсь, за это время у нас появилось много новых воспоминаний, приключений и причин улыбаться.</p>
+        <p>Я хочу, чтобы впереди нас ждало ещё больше счастливых моментов.</p>
+        <p class="signature">С любовью, Артем <span>♡</span></p>
+      </article>
+      <button class="primary-button hidden" id="futureNext" data-go="main-letter">К самому главному <span>→</span></button>
+    </section>
+
+    <section class="screen" id="main-letter">
+      <div class="paper-letter main-paper">
+        <p class="eyebrow">САМЫЕ ВАЖНЫЕ СЛОВА</p>
+        <h2>Полине. От Артема.<br><em>С любовью.</em></h2>
+        <div id="typedLetter" class="typed-letter"></div>
+        <button class="primary-button hidden" id="finalReveal">У меня есть ещё кое-что для тебя… <span>♡</span></button>
+      </div>
+    </section>
+
+    <section class="screen" id="final">
+      <div class="final-content">
+        <p class="eyebrow">ОДНА ИСТОРИЯ. ЕЩЁ ОДИН ГОД.</p>
+        <div class="final-stars">✧　♡　✧</div>
+        <h1>С Новым<br><em>2027 годом,</em><br>Полина!</h1>
+        <p>Пусть наша история в новом году станет ещё прекраснее.</p>
+        <p class="signature">С любовью, Артем <span>♥</span></p>
+        <button class="primary-button" id="replay">Посмотреть всё ещё раз ↻</button>
+      </div>
+      <canvas id="confetti"></canvas>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop hidden" id="modal">
+    <div class="modal glass-card"><button class="modal-close" id="modalClose" aria-label="Закрыть">×</button><div id="modalContent"></div></div>
+  </div>
+  <footer>Сделано для Полины <span>♡</span> Артем · 2027</footer>
+  <script src="app.js"></script>
+</body>
+</html>
