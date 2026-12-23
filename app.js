@@ -50,7 +50,52 @@ $("#starWish").onclick=()=>{const s=document.createElement("div");s.className="s
 function renderPhotos(){const wall=$("#photoWall");wall.innerHTML="";CONFIG.photos.forEach((p,i)=>{const card=document.createElement("div");card.className="polaroid";card.style.setProperty("--tilt",`${[-3,2,-1][i]}deg`);const img=document.createElement("img");img.src=p.src;img.alt=p.caption;img.onerror=()=>{const ph=document.createElement("div");ph.className="photo-placeholder";ph.textContent="✧";img.replaceWith(ph)};img.style.cssText="width:100%;height:145px;object-fit:cover;display:block";card.append(img);const cap=document.createElement("p");cap.textContent=p.caption;card.append(cap);card.onclick=()=>showModal(p.caption,"Добавь сюда ваш настоящий снимок — он станет частью этой маленькой истории.");wall.append(card)})}
 const secrets=["Ты даже не представляешь, насколько ты мне дорога.","Если бы пришлось выбирать снова, я бы снова выбрал тебя.","Моё любимое место — там, где ты.","Ты делаешь обычные дни особенными.","Это маленький секрет, но я очень тебя люблю."];
 function addSecretHearts(){if(document.querySelector(".secret-heart"))return;const spots=[["8%","18%"],["90%","33%"],["5%","75%"],["92%","78%"],["50%","9%"]];spots.forEach(([x,y],i)=>{const h=document.createElement("button");h.className="secret-heart";h.textContent="♡";h.title="Секрет";h.style.cssText=`position:fixed;z-index:4;left:${x};top:${y};border:0;background:transparent;color:#e7aebe;font-size:18px;opacity:.35;cursor:pointer;animation:float 4s infinite`;h.onclick=()=>{if(foundHearts.includes(i)){toast("Этот секрет ты уже нашла ♡");return}foundHearts.push(i);save();showModal("Маленький секрет",secrets[i]);h.style.opacity=".08";if(foundHearts.length===5){setTimeout(()=>showModal("Ты нашла все секреты!","А вот и самое главное: ты — моё самое любимое новогоднее чудо. ❤️"),500)}};document.body.append(h)})}
-function renderRoomGifts(){const g=$("#roomGifts");g.innerHTML="";const msgs=["Ты — одно из самых приятных событий в моей жизни.","Я хочу, чтобы в 2027 году у нас было ещё больше историй, которые мы будем вспоминать с улыбкой.","А самое главное, я хочу продолжать создавать нашу историю вместе с тобой."];msgs.forEach((m,i)=>{const b=document.createElement("button");b.className="room-gift";b.innerHTML=`<span>♧ Подарок ${i+1}</span>Нажми, чтобы открыть`;b.onclick=()=>{if(giftOpened.includes(i)){toast("Этот подарок уже открыт ♡");return}giftOpened.push(i);save();b.innerHTML=`<span>♡</span>${m}`;b.style.background="rgba(216,184,117,.16)";if(giftOpened.length===3){mark("room");$("#roomNext").classList.remove("hidden")}};g.append(b);if(giftOpened.includes(i))b.click()})}
+function renderRoomGifts() {
+  const g = $("#roomGifts");
+  g.innerHTML = "";
+
+  const msgs = [
+    "Ты — одно из самых приятных событий в моей жизни.",
+    "Я хочу, чтобы в 2027 году у нас было ещё больше историй, которые мы будем вспоминать с улыбкой.",
+    "А самое главное, я хочу продолжать создавать нашу историю вместе с тобой."
+  ];
+
+  msgs.forEach((m, i) => {
+    const b = document.createElement("button");
+    b.className = "room-gift";
+
+    function updateGift() {
+      if (giftOpened.includes(i)) {
+        b.innerHTML = `<span>♡</span>${m}`;
+        b.style.background = "rgba(216,184,117,.16)";
+      } else {
+        b.innerHTML = `<span>♧ Подарок ${i + 1}</span>Нажми, чтобы открыть`;
+      }
+    }
+
+    b.onclick = () => {
+      if (giftOpened.includes(i)) return;
+
+      giftOpened.push(i);
+      save();
+      updateGift();
+
+      if (giftOpened.length >= 3) {
+        mark("room");
+        $("#roomNext").classList.remove("hidden");
+      }
+    };
+
+    updateGift();
+    g.append(b);
+  });
+
+  if (giftOpened.length >= 3) {
+    $("#roomNext").classList.remove("hidden");
+  } else {
+    $("#roomNext").classList.add("hidden");
+  }
+}
 $("#envelope").onclick=()=>{$("#envelope").classList.add("open");$("#futurePaper").classList.remove("hidden");$("#futureNext").classList.remove("hidden");mark("future-letter")};
 function typeLetter(){if($("#typedLetter").dataset.done)return;clearInterval(typedTimer);const full=CONFIG.mainLetter.replace(/\\n/g,"\n");let i=0;$("#typedLetter").textContent="";typedTimer=setInterval(()=>{$("#typedLetter").textContent=full.slice(0,++i);if(i>=full.length){clearInterval(typedTimer);$("#typedLetter").dataset.done="1";$("#finalReveal").classList.remove("hidden");mark("main-letter")}},24)}
 $("#finalReveal").onclick=()=>{go("final");startCountdown()};
