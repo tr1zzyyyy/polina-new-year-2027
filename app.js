@@ -102,8 +102,36 @@ $("#finalReveal").onclick=()=>{go("final");startCountdown()};
 function startCountdown(){const layer=document.createElement("div");layer.style.cssText="position:fixed;inset:0;background:#090e20;z-index:50;display:grid;place-items:center;font:100px 'Cormorant Garamond';color:#f1d59c";document.body.append(layer);let n=3;layer.textContent=n;const t=setInterval(()=>{n--;if(n>0)layer.textContent=n;else{clearInterval(t);layer.remove();confetti();mark("final")}},850)}
 function confetti(){const c=$("#confetti"),ctx=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;const bits=Array.from({length:140},()=>({x:Math.random()*c.width,y:-Math.random()*c.height,v:2+Math.random()*4,r:2+Math.random()*4,a:Math.random()*6}));let frame=0;function draw(){ctx.clearRect(0,0,c.width,c.height);bits.forEach(p=>{p.y+=p.v;p.x+=Math.sin(p.y/25+p.a);ctx.fillStyle=["#e7c98e","#e8aabd","#fff","#a8b7d8"][Math.floor(p.a*10)%4];ctx.fillRect(p.x,p.y,p.r,p.r*1.7)});if(++frame<250)requestAnimationFrame(draw)}draw()}
 $("#replay").onclick=()=>{localStorage.removeItem("polinaCompleted");localStorage.removeItem("polinaHearts");localStorage.removeItem("polinaRoomGifts");location.reload()};
-let audioCtx=null,musicOn=false,musicTimer=null;
-$("#musicToggle").onclick=()=>{musicOn=!musicOn;$("#musicToggle").textContent=musicOn?"♫̸":"♫";$("#musicToggle").setAttribute("aria-label",musicOn?"Выключить музыку":"Включить музыку");if(musicOn){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();let notes=[261.6,329.6,392,329.6];let k=0;musicTimer=setInterval(()=>{if(!musicOn)return;const o=audioCtx.createOscillator(),gain=audioCtx.createGain();o.type="sine";o.frequency.value=notes[k++%notes.length];gain.gain.setValueAtTime(.0001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.025,audioCtx.currentTime+.08);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.7);o.connect(gain);gain.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.72)},650)}catch(e){toast("Звук недоступен в этом браузере")}}else clearInterval(musicTimer)};
+let musicOn = false;
+
+const backgroundMusic = new Audio("music.mp3");
+backgroundMusic.loop = true;
+backgroundMusic.volume = 0.35;
+
+$("#musicToggle").onclick = async () => {
+    if (!musicOn) {
+        try {
+            await backgroundMusic.play();
+            musicOn = true;
+            $("#musicToggle").textContent = "♫̸";
+            $("#musicToggle").setAttribute(
+                "aria-label",
+                "Выключить музыку"
+            );
+        } catch (e) {
+            toast("Не удалось запустить музыку. Попробуй ещё раз.");
+        }
+    } else {
+        backgroundMusic.pause();
+        musicOn = false;
+        $("#musicToggle").textContent = "♫";
+        $("#musicToggle").setAttribute(
+            "aria-label",
+            "Включить музыку"
+        );
+    }
+};
+
 addSecretHearts();
 // Restore last stage only through visible progress; reload begins at welcome.
 go("welcome");
